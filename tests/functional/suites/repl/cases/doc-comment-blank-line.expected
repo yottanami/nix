@@ -1,0 +1,10 @@
+Nix <nix version>
+Type :? for help.
+
+nix-repl> :doc import ./doc-comment-blank-line.nix
+Function defined at /path/to/repl/suite/cases/doc-comment-blank-line.nix:6:1
+
+ 
+Some text.
+  
+More text.

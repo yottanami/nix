@@ -304,8 +304,6 @@ std::string stripIndentation(std::string_view s)
         if (atStartOfLine && c == ' ')
             curIndent++;
         else if (c == '\n') {
-            if (atStartOfLine)
-                minIndent = std::max(minIndent, curIndent);
             curIndent = 0;
             atStartOfLine = true;
         } else {
