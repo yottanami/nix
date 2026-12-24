@@ -58,6 +58,7 @@
               ''^tests/functional/lang/.*comment.*\.nix$''
               ''^tests/functional/lang/.*newline.*\.nix$''
               ''^tests/functional/lang/.*eol.*\.nix$''
+              ''^tests/functional/suites/repl/cases/doc-comment-blank-line\.nix$''
 
               # Syntax tests
               ''^tests/functional/shell.shebang\.nix$''

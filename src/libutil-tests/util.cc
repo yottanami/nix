@@ -310,6 +310,32 @@ TEST(chomp, removesWhitespace)
 }
 
 /* ----------------------------------------------------------------------------
+ * stripIndentation
+ * --------------------------------------------------------------------------*/
+
+TEST(stripIndentation, emptyString)
+{
+    ASSERT_EQ(stripIndentation(""), "");
+}
+
+TEST(stripIndentation, removesCommonIndentation)
+{
+    ASSERT_EQ(stripIndentation("  a\n    b\n"), "a\n  b\n");
+    ASSERT_EQ(stripIndentation("    a\n  b\n"), "  a\nb\n");
+    ASSERT_EQ(stripIndentation("a\n  b\n"), "a\n  b\n");
+}
+
+TEST(stripIndentation, ignoresWhitespaceOnlyLines)
+{
+    ASSERT_EQ(stripIndentation("    Some text.\n      \n"), "Some text.\n  \n");
+    ASSERT_EQ(stripIndentation("  a\n    \n"), "a\n  \n");
+    ASSERT_EQ(stripIndentation("  a\n      \n    b\n"), "a\n    \n  b\n");
+    ASSERT_EQ(stripIndentation("      \n  a\n"), "    \na\n");
+    ASSERT_EQ(stripIndentation("    a\n  \n    b\n"), "a\n\nb\n");
+    ASSERT_EQ(stripIndentation("  a\n\n  b\n"), "a\n\nb\n");
+}
+
+/* ----------------------------------------------------------------------------
  * quoteStrings
  * --------------------------------------------------------------------------*/
 
